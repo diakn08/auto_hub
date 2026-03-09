@@ -1,0 +1,22 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Лента объявлений - FAST AUTO{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-megaphone"></i> Classified Ads</h1>
+
+{% if ads %}
+<div class="list-group">
+    {% for ad in ads %}
+    <a href="{% url 'ads:ad_detail' ad.pk %}" class="list-group-item list-group-item-action">
+        <h5 class="mb-1">{{ ad.title }}</h5>
+        <small>Car: {{ ad.car.brand }} {{ ad.car.model }} | Price: ${{ ad.price }}</small>
+        <p class="mb-1">{{ ad.description|truncatechars:100 }}</p>
+        <small class="text-muted">by {{ ad.seller.username }} on {{ ad.created_at|date:"M d, Y" }}</small>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">There are no ads at the moment.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Редактировать авто{% else %}Продать авто{% endif %} - FAST AUTO{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{% if object %}Редактировать объявление{% else %}Продать авто{% endif %}</h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card card-soft">
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="{{ form.brand.id_for_label }}">Марка</label>
+                            {{ form.brand }}
+                            {% for error in form.brand.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="{{ form.model.id_for_label }}">Модель</label>
+                            {{ form.model }}
+                            {% for error in form.model.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="{{ form.year.id_for_label }}">Год</label>
+                            {{ form.year }}
+                            {% for error in form.year.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="{{ form.mileage.id_for_label }}">Пробег</label>
+                            {{ form.mileage }}
+                            {% for error in form.mileage.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="{{ form.price.id_for_label }}">Цена</label>
+                            {{ form.price }}
+                            {% for error in form.price.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="{{ form.engine_type.id_for_label }}">Двигатель</label>
+                            {{ form.engine_type }}
+                            {% for error in form.engine_type.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="{{ form.transmission.id_for_label }}">Коробка</label>
+                            {{ form.transmission }}
+                            {% for error in form.transmission.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="{{ form.country.id_for_label }}">Страна</label>
+                            {{ form.country }}
+                            {% for error in form.country.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="{{ form.vin.id_for_label }}">VIN</label>
+                            {{ form.vin }}
+                            {% for error in form.vin.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.description.id_for_label }}">Описание</label>
+                        {{ form.description }}
+                        {% for error in form.description.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="images">Фотографии автомобиля</label>
+                        <input id="images" name="images" type="file" class="form-control-file" accept="image/*" multiple>
+                        <small class="form-text text-muted">Можно выбрать сразу несколько фото.</small>
+                    </div>
+
+                    {% if object and existing_images %}
+                    <div class="mb-3">
+                        <label class="d-block mb-2">Текущие фото</label>
+                        <div class="d-flex flex-wrap">
+                            {% for item in existing_images %}
+                            <img src="{{ item.image.url }}" alt="Car image" style="width: 120px; height: 90px; object-fit: cover; border-radius: 8px; margin-right: 8px; margin-bottom: 8px;">
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <button type="submit" class="btn btn-accent">
+                        <i class="bi bi-save"></i> {% if object %}Сохранить изменения{% else %}Опубликовать объявление{% endif %}
+                    </button>
+                    <a href="{% url 'cars:list' %}" class="btn btn-outline-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card card-soft">
+            <div class="card-body">
+                <h5>Советы</h5>
+                <ul class="mb-0">
+                    <li>Добавьте минимум 5 реальных фото.</li>
+                    <li>Снимайте салон, кузов, багажник и VIN.</li>
+                    <li>Опишите состояние без скрытых дефектов.</li>
+                    <li>Укажите актуальную цену.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

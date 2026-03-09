@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Оформление заказа - FAST AUTO{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Оформление заказа</h1>
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card card-soft">
+            <div class="card-body">
+                {% if car %}
+                <div class="alert alert-light border">
+                    <strong>Вы выбрали:</strong> {{ car.brand }} {{ car.model }} ({{ car.year }})<br>
+                    <strong>Цена:</strong> ${{ car.price }}
+                </div>
+                {% endif %}
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    {% if car %}
+                        {{ form.car.as_hidden }}
+                    {% endif %}
+
+                    {% if not car %}
+                    <div class="form-group">
+                        <label for="{{ form.car.id_for_label }}">Автомобиль</label>
+                        {{ form.car }}
+                        {% for error in form.car.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    {% for error in form.car.errors %}
+                    <small class="text-danger d-block mb-2">{{ error }}</small>
+                    {% endfor %}
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="{{ form.order_type.id_for_label }}">Тип заказа</label>
+                        {{ form.order_type }}
+                        {% for error in form.order_type.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.delivery_cost.id_for_label }}">Стоимость доставки</label>
+                        {{ form.delivery_cost }}
+                        {% for error in form.delivery_cost.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.customs_cost.id_for_label }}">Таможенные расходы</label>
+                        {{ form.customs_cost }}
+                        {% for error in form.customs_cost.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <button type="submit" class="btn btn-accent">Подтвердить заказ</button>
+                    <a href="{% url 'cars:list' %}" class="btn btn-outline-secondary">Отмена</a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card card-soft">
+            <div class="card-body">
+                <h5>Что дальше</h5>
+                <ol class="pl-3 mb-0 text-muted-soft">
+                    <li>Создается заказ в личном кабинете.</li>
+                    <li>Подтверждается оплата.</li>
+                    <li>Вы видите обновления статуса в реальном времени.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

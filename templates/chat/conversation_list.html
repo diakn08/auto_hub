@@ -1,0 +1,40 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Messages - FAST AUTO{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-chat-dots"></i> Messages</h1>
+
+{% if conversations %}
+<div class="list-group">
+    {% for conversation in conversations %}
+    <a href="{% url 'chat:detail' conversation.pk %}" class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">
+                {% with conversation.participants.all as participants %}
+                {% for participant in participants %}
+                {% if participant != user %}{{ participant.username }}{% endif %}
+                {% endfor %}
+                {% endwith %}
+            </h5>
+            <small>{{ conversation.messages.last.timestamp|timesince }} ago</small>
+        </div>
+        <p class="mb-1">{{ conversation.messages.last.content|truncatechars:50 }}</p>
+        <small class="text-muted">
+            {% if conversation.car %}
+            Re: {{ conversation.car.brand }} {{ conversation.car.model }}
+            {% else %}
+            General inquiry
+            {% endif %}
+        </small>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    You don't have any messages yet.
+    <a href="{% url 'cars:list' %}" class="alert-link">Browse cars to start a conversation</a>
+</div>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Оплата заказа - FAST AUTO{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card card-soft">
+            <div class="card-body">
+                <h1 class="h4 mb-3"><i class="bi bi-credit-card"></i> Подтверждение оплаты</h1>
+                <p class="text-muted-soft">Тестовый сценарий: реальное списание средств не выполняется.</p>
+
+                <table class="table table-sm">
+                    <tr><td>Автомобиль</td><td>{{ order.car.brand }} {{ order.car.model }}</td></tr>
+                    <tr><td>Цена авто</td><td>${{ order.car.price }}</td></tr>
+                    <tr><td>Доставка</td><td>${{ order.delivery_cost }}</td></tr>
+                    <tr><td>Таможня</td><td>${{ order.customs_cost }}</td></tr>
+                    <tr class="font-weight-bold"><td>К оплате</td><td>${{ order.total_price }}</td></tr>
+                </table>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-accent btn-block mb-2">Подтвердить оплату</button>
+                    <a href="{% url 'orders:detail' order.pk %}" class="btn btn-outline-secondary btn-block">Назад к заказу</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

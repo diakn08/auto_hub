@@ -1,0 +1,18 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Delete Ad - FAST AUTO{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Delete Ad</h1>
+
+<div class="card">
+    <div class="card-body">
+        <p>Are you sure you want to delete "{{ ad.title }}"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a href="{% url 'ads:ad_detail' ad.pk %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

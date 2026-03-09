@@ -1,0 +1,40 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Регистрация - FAST AUTO{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card card-soft">
+            <div class="card-body p-4">
+                <h3 class="text-center mb-4"><i class="bi bi-person-plus"></i> Регистрация</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="form-group mb-3">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field.errors }}
+                        <input type="{% if field.name == 'password1' or field.name == 'password' %}password{% else %}text{% endif %}" 
+                               name="{{ field.name }}" 
+                               id="{{ field.id_for_label }}" 
+                               class="form-control" 
+                               {% if field.field.required %}required{% endif %}>
+                        {% if field.help_text %}
+                        <small class="text-muted-soft">{{ field.help_text }}</small>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-accent btn-block">
+                        <i class="bi bi-check-circle"></i> Зарегистрироваться
+                    </button>
+                </form>
+                <hr>
+                <p class="text-center mb-0">Уже есть аккаунт? 
+                    <a href="{% url 'login' %}">Войти</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

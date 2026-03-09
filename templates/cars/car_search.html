@@ -1,0 +1,45 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Search Results - FAST AUTO{% endblock %}
+
+{% block content %}
+<h1 class="mb-4"><i class="bi bi-search"></i> Search results for "{{ query }}"</h1>
+
+{% if cars %}
+<div class="row">
+    {% for car in cars %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="row no-gutters">
+                <div class="col-md-5">
+                    {% if car.images.first %}
+                    <img src="{{ car.images.first.image.url }}" class="card-img h-100" alt="{{ car.brand }} {{ car.model }}" style="object-fit: cover;">
+                    {% else %}
+                    <div class="card-img h-100 bg-secondary d-flex align-items-center justify-content-center" style="min-height: 150px;">
+                        <i class="bi bi-car-front text-white" style="font-size: 3rem;"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="col-md-7">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ car.brand }} {{ car.model }}</h5>
+                        <p class="card-text">
+                            <small class="text-muted">{{ car.year }} | {{ car.transmission }} | {{ car.engine_type }}</small><br>
+                            <strong class="text-primary">${{ car.price }}</strong><br>
+                            <small>{{ car.mileage }} miles</small>
+                        </p>
+                        <a href="{% url 'cars:detail' car.pk %}" class="btn btn-sm btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    No results found for "{{ query }}".
+    <a href="{% url 'cars:list' %}" class="alert-link">View all cars</a>
+</div>
+{% endif %}
+{% endblock %}

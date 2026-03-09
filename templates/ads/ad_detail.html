@@ -1,0 +1,16 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}{{ ad.title }} - FAST AUTO{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{{ ad.title }}</h1>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>Car:</strong> <a href="{% url 'cars:detail' ad.car.pk %}">{{ ad.car.brand }} {{ ad.car.model }}</a></p>
+        <p><strong>Price:</strong> ${{ ad.price }}</p>
+        <p>{{ ad.description }}</p>
+        <p class="text-muted">Posted by {{ ad.seller.username }} on {{ ad.created_at|date:"M d, Y" }}</p>
+    </div>
+</div>
+{% endblock %}

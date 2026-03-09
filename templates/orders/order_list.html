@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои заказы - FAST AUTO{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0"><i class="bi bi-bag-check"></i> Мои заказы</h1>
+    <a href="{% url 'cars:list' %}" class="btn btn-outline-dark btn-sm">Найти авто</a>
+</div>
+
+{% if orders %}
+<div class="row">
+    {% for order in orders %}
+    <div class="col-md-6 mb-4">
+        <article class="card card-soft h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h5 class="mb-1">Заказ #{{ order.id }}</h5>
+                    <small class="text-muted-soft">{{ order.created_at|date:"d.m.Y H:i" }}</small>
+                </div>
+                <p class="mb-1">
+                    <a href="{% url 'cars:detail' order.car.pk %}">{{ order.car.brand }} {{ order.car.model }}</a>
+                </p>
+                <p class="text-muted-soft small mb-2">{{ order.get_order_type_display }} заказ</p>
+
+                <div class="mb-2">
+                    <strong>${{ order.total_price }}</strong>
+                </div>
+
+                <div class="mb-2">
+                    <span class="status-pill status-pill--{{ order.status_theme }}">{{ order.get_status_display }}</span>
+                    {% if order.payment_status == 'paid' %}
+                    <span class="status-pill status-pill--success">Оплачено</span>
+                    {% else %}
+                    <span class="status-pill status-pill--pending">Ожидает оплаты</span>
+                    {% endif %}
+                </div>
+
+                <div class="tracking-bar mb-2">
+                    <span style="width: {{ order.tracking_progress }}%;"></span>
+                </div>
+
+                <a href="{% url 'orders:detail' order.pk %}" class="btn btn-accent btn-sm">Отследить заказ</a>
+            </div>
+        </article>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    У вас пока нет заказов.
+    <a href="{% url 'cars:list' %}" class="alert-link">Перейти к объявлениям</a>
+</div>
+{% endif %}
+{% endblock %}

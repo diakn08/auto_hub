@@ -1,0 +1,88 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Manage Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Manage Order #{{ order.id }}</h1>
+    <a href="{% url 'orders:manager_list' %}" class="btn btn-outline-secondary btn-sm">Back to list</a>
+</div>
+
+<div class="row">
+    <div class="col-lg-7">
+        <div class="card card-soft mb-3">
+            <div class="card-body">
+                <h5>Order Summary</h5>
+                <table class="table table-sm mb-0">
+                    <tr><td>Buyer</td><td>{{ order.buyer.username }}</td></tr>
+                    <tr><td>Car</td><td>{{ order.car.brand }} {{ order.car.model }} ({{ order.car.year }})</td></tr>
+                    <tr><td>Seller</td><td>{{ order.car.seller.username }}</td></tr>
+                    <tr><td>Type</td><td>{{ order.get_order_type_display }}</td></tr>
+                    <tr><td>Car price</td><td>${{ order.car.price }}</td></tr>
+                    <tr><td>Delivery</td><td>${{ order.delivery_cost }}</td></tr>
+                    <tr><td>Customs</td><td>${{ order.customs_cost }}</td></tr>
+                    <tr class="font-weight-bold"><td>Total</td><td>${{ order.total_price }}</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card card-soft">
+            <div class="card-body">
+                <h5>Status History</h5>
+                <ul class="timeline mb-0">
+                    {% for update in status_updates %}
+                    <li>
+                        <strong>{{ update.get_status_display }}</strong>
+                        {% if update.payment_status == 'paid' %}
+                        <span class="status-pill status-pill--success">Paid</span>
+                        {% else %}
+                        <span class="status-pill status-pill--pending">Pending payment</span>
+                        {% endif %}
+                        {% if update.note %}
+                        <div class="small text-muted-soft mt-1">{{ update.note }}</div>
+                        {% endif %}
+                        <time>{{ update.created_at|date:"d.m.Y H:i" }}</time>
+                    </li>
+                    {% empty %}
+                    <li><strong>{{ order.get_status_display }}</strong></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card card-soft">
+            <div class="card-body">
+                <h5>Update Order</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="{{ form.status.id_for_label }}">Order status</label>
+                        {{ form.status }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.payment_status.id_for_label }}">Payment status</label>
+                        {{ form.payment_status }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.delivery_cost.id_for_label }}">Delivery cost</label>
+                        {{ form.delivery_cost }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.customs_cost.id_for_label }}">Customs cost</label>
+                        {{ form.customs_cost }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.status_note.id_for_label }}">Timeline note</label>
+                        {{ form.status_note }}
+                        <small class="text-muted-soft">Visible to buyer on order page.</small>
+                    </div>
+                    <button type="submit" class="btn btn-accent btn-block">Save changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

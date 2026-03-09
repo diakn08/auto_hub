@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}FAST AUTO - Авто в Кыргызстане{% endblock %}
+
+{% block content %}
+<section class="hero-card p-4 p-md-5 mb-4">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1 class="display-5 font-weight-bold mb-3">Автомобили по Бишкеку и под заказ из Китая</h1>
+            <p class="lead mb-4">Площадка FAST AUTO: быстрый поиск, проверенные продавцы и прозрачный статус каждого заказа.</p>
+            <a class="btn btn-accent btn-lg mr-2 mb-2" href="{% url 'cars:list' %}">
+                <i class="bi bi-search"></i> Смотреть авто
+            </a>
+            {% if user.is_authenticated %}
+            <a class="btn btn-outline-light btn-lg mb-2" href="{% url 'cars:create' %}">
+                <i class="bi bi-plus-circle"></i> Продать авто
+            </a>
+            {% else %}
+            <a class="btn btn-outline-light btn-lg mb-2" href="{% url 'register' %}">
+                <i class="bi bi-person-plus"></i> Зарегистрироваться
+            </a>
+            {% endif %}
+        </div>
+        <div class="col-md-4 mt-3 mt-md-0">
+            <div class="card card-soft">
+                <div class="card-body">
+                    <h5 class="font-weight-bold">Что нового</h5>
+                    <p class="mb-2 text-muted-soft small">Отслеживание заказа в личном кабинете по этапам.</p>
+                    <p class="mb-2 text-muted-soft small">Оплата и подтверждение в одном интерфейсе.</p>
+                    <p class="mb-0 text-muted-soft small">Чат с продавцом и менеджером поддержки.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card card-soft h-100">
+            <div class="card-body">
+                <h5><i class="bi bi-funnel mr-2"></i>Точный фильтр</h5>
+                <p class="text-muted-soft mb-0">Марка, год, мотор, коробка, страна, цена - подбирай в 2 клика.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card card-soft h-100">
+            <div class="card-body">
+                <h5><i class="bi bi-geo-alt mr-2"></i>Локально и импорт</h5>
+                <p class="text-muted-soft mb-0">Можно купить авто в наличии или оформить импорт под заказ.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card card-soft h-100">
+            <div class="card-body">
+                <h5><i class="bi bi-truck mr-2"></i>Статус заказа</h5>
+                <p class="text-muted-soft mb-0">На странице заказа виден этап обработки и история обновлений.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Свежие объявления</h3>
+        <a href="{% url 'cars:list' %}" class="btn btn-outline-dark btn-sm">Все объявления</a>
+    </div>
+    <div class="row">
+        {% for car in cars %}
+        <div class="col-md-4 mb-4">
+            <article class="car-card h-100">
+                {% if car.images.first %}
+                <img src="{{ car.images.first.image.url }}" class="car-card__image" alt="{{ car.brand }} {{ car.model }}">
+                {% else %}
+                <div class="car-card__image d-flex align-items-center justify-content-center bg-light">
+                    <i class="bi bi-car-front" style="font-size: 3rem;"></i>
+                </div>
+                {% endif %}
+                <div class="p-3">
+                    <h5 class="mb-1">{{ car.brand }} {{ car.model }}</h5>
+                    <div class="car-specs mb-2">
+                        <span class="badge badge-light">{{ car.year }}</span>
+                        <span class="badge badge-light">{{ car.get_engine_type_display }}</span>
+                        <span class="badge badge-light">{{ car.get_transmission_display }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <strong class="h5 mb-0">${{ car.price }}</strong>
+                        <a href="{% url 'cars:detail' car.pk %}" class="btn btn-sm btn-accent">Открыть</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">Пока нет автомобилей в наличии.</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

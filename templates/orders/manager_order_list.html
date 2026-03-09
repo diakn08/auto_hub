@@ -1,0 +1,93 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}Manager Cabinet - Orders{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0"><i class="bi bi-clipboard-data"></i> Manager Orders</h1>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-3 mb-2">
+        <div class="card card-soft"><div class="card-body py-2"><small class="text-muted-soft">All</small><div class="h5 mb-0">{{ stats.all }}</div></div></div>
+    </div>
+    <div class="col-md-3 mb-2">
+        <div class="card card-soft"><div class="card-body py-2"><small class="text-muted-soft">Pending</small><div class="h5 mb-0">{{ stats.pending }}</div></div></div>
+    </div>
+    <div class="col-md-3 mb-2">
+        <div class="card card-soft"><div class="card-body py-2"><small class="text-muted-soft">Processing</small><div class="h5 mb-0">{{ stats.processing }}</div></div></div>
+    </div>
+    <div class="col-md-3 mb-2">
+        <div class="card card-soft"><div class="card-body py-2"><small class="text-muted-soft">Completed</small><div class="h5 mb-0">{{ stats.completed }}</div></div></div>
+    </div>
+</div>
+
+<section class="card card-soft mb-4">
+    <div class="card-body">
+        <form method="get" class="form-row">
+            <div class="col-md-4 mb-2">
+                <input type="text" name="q" class="form-control" placeholder="Order ID, buyer, car" value="{{ request.GET.q }}">
+            </div>
+            <div class="col-md-3 mb-2">
+                <select name="status" class="form-control">
+                    <option value="">All statuses</option>
+                    {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3 mb-2">
+                <select name="payment_status" class="form-control">
+                    <option value="">All payments</option>
+                    {% for value, label in payment_choices %}
+                    <option value="{{ value }}" {% if request.GET.payment_status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2 mb-2">
+                <button type="submit" class="btn btn-accent btn-block">Filter</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+{% if orders %}
+<div class="table-responsive">
+    <table class="table table-hover bg-white rounded">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Buyer</th>
+                <th>Car</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.buyer.username }}</td>
+                <td>{{ order.car.brand }} {{ order.car.model }}</td>
+                <td>${{ order.total_price }}</td>
+                <td><span class="status-pill status-pill--{{ order.status_theme }}">{{ order.get_status_display }}</span></td>
+                <td>
+                    {% if order.payment_status == 'paid' %}
+                    <span class="status-pill status-pill--success">Paid</span>
+                    {% else %}
+                    <span class="status-pill status-pill--pending">Pending</span>
+                    {% endif %}
+                </td>
+                <td><a href="{% url 'orders:manager_detail' order.pk %}" class="btn btn-sm btn-outline-primary">Manage</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">No orders found.</div>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Авто в наличии - FAST AUTO{% endblock %}
+
+{% block content %}
+<section class="card card-soft mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0"><i class="bi bi-car-front"></i> Каталог автомобилей</h1>
+            <span class="text-muted-soft small">{{ page_obj.paginator.count }} объявлений</span>
+        </div>
+        <form method="get" action="{% url 'cars:list' %}">
+            <div class="filter-grid mb-3">
+                <input type="text" class="form-control" name="brand" placeholder="Марка" value="{{ request.GET.brand }}">
+                <input type="text" class="form-control" name="model" placeholder="Модель" value="{{ request.GET.model }}">
+                <input type="number" class="form-control" name="min_price" placeholder="Цена от" value="{{ request.GET.min_price }}">
+                <input type="number" class="form-control" name="max_price" placeholder="Цена до" value="{{ request.GET.max_price }}">
+                <input type="number" class="form-control" name="min_year" placeholder="Год от" value="{{ request.GET.min_year }}">
+                <input type="number" class="form-control" name="max_year" placeholder="Год до" value="{{ request.GET.max_year }}">
+                <select class="form-control" name="transmission">
+                    <option value="">Коробка</option>
+                    <option value="automatic" {% if request.GET.transmission == 'automatic' %}selected{% endif %}>Автомат</option>
+                    <option value="manual" {% if request.GET.transmission == 'manual' %}selected{% endif %}>Механика</option>
+                    <option value="semi_auto" {% if request.GET.transmission == 'semi_auto' %}selected{% endif %}>Полуавтомат</option>
+                    <option value="cvt" {% if request.GET.transmission == 'cvt' %}selected{% endif %}>CVT</option>
+                </select>
+                <select class="form-control" name="engine_type">
+                    <option value="">Двигатель</option>
+                    <option value="petrol" {% if request.GET.engine_type == 'petrol' %}selected{% endif %}>Бензин</option>
+                    <option value="diesel" {% if request.GET.engine_type == 'diesel' %}selected{% endif %}>Дизель</option>
+                    <option value="electric" {% if request.GET.engine_type == 'electric' %}selected{% endif %}>Электро</option>
+                    <option value="hybrid" {% if request.GET.engine_type == 'hybrid' %}selected{% endif %}>Гибрид</option>
+                    <option value="gas" {% if request.GET.engine_type == 'gas' %}selected{% endif %}>Газ</option>
+                </select>
+                <input type="text" class="form-control" name="country" placeholder="Страна" value="{{ request.GET.country }}">
+            </div>
+            <button type="submit" class="btn btn-accent mr-2">Применить фильтр</button>
+            <a href="{% url 'cars:list' %}" class="btn btn-outline-secondary">Сбросить</a>
+        </form>
+    </div>
+</section>
+
+{% if cars %}
+<div class="row">
+    {% for car in cars %}
+    <div class="col-md-4 mb-4">
+        <article class="car-card h-100">
+            {% if car.images.first %}
+            <img src="{{ car.images.first.image.url }}" class="car-card__image" alt="{{ car.brand }} {{ car.model }}">
+            {% else %}
+            <div class="car-card__image d-flex align-items-center justify-content-center bg-light">
+                <i class="bi bi-image text-muted" style="font-size: 2.5rem;"></i>
+            </div>
+            {% endif %}
+            <div class="p-3">
+                <h5 class="mb-1">{{ car.brand }} {{ car.model }}</h5>
+                <p class="text-muted-soft small mb-2">{{ car.year }} • {{ car.country }} • {{ car.mileage }} км</p>
+                <div class="car-specs mb-3">
+                    <span class="badge badge-light">{{ car.get_engine_type_display }}</span>
+                    <span class="badge badge-light">{{ car.get_transmission_display }}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <strong class="h5 mb-0">${{ car.price }}</strong>
+                    <a href="{% url 'cars:detail' car.pk %}" class="btn btn-sm btn-accent">Подробнее</a>
+                </div>
+            </div>
+        </article>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">По заданным фильтрам ничего не найдено.</div>
+{% endif %}
+{% endblock %}

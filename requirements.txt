@@ -1,0 +1,9 @@
+Django>=4.0,<5.0
+djangorestframework
+channels
+Pillow
+django-crispy-forms
+psycopg2-binary
+whitenoise>=6.0
+dj-database-url
+# you may have other app-specific dependencies, add them here
